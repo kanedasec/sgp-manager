@@ -13,6 +13,7 @@ import Policies from './pages/Policies'
 import GatePolicies from './pages/GatePolicies'
 import CustomPolicies from './pages/CustomPolicies'
 import ChangePassword from './pages/ChangePassword'
+import ThemeToggle from './components/ThemeToggle'
 
 function Protected() {
   const { user, loading } = useAuth()
@@ -44,7 +45,7 @@ function AdminOnly({ children }: { children: ReactNode }) {
 }
 
 export default function App() {
-  return <Routes>
+  return <><ThemeToggle /><Routes>
     <Route path="/login" element={<Login />} />
     <Route path="/change-password" element={<PasswordChangeOnly />} />
     <Route element={<Protected />}>
@@ -60,5 +61,5 @@ export default function App() {
       <Route path="audit" element={<AdminOnly><AuditLogs /></AdminOnly>} />
     </Route>
     <Route path="*" element={<Navigate to="/" replace />} />
-  </Routes>
+  </Routes></>
 }
